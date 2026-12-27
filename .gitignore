@@ -1,0 +1,53 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyd
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs
+*.log
+
+# Environment variables / secrets
+.env
+.env.*
+!.env.example
+
+# Temporary files
+*.tmp
+*.bak
+
+# Training outputs and temporary checkpoints
+runs/
+wandb/
+tensorboard/
+
+# Dataset cache
+.kaggle/
+
+# Original X-ray datasets (do not upload to GitHub)
+dataset/
+
+# Large error-analysis image exports
+results/error_analysis/false_positive/*.jpeg
+results/error_analysis/false_negative/*.jpeg
+results/error_analysis/gradcam/*.png
+results/error_analysis/gradcam_controls/*.png

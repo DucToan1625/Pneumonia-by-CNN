@@ -1,0 +1,7 @@
+{
+    "threshold": 0.7258440852165222,
+    "selection_method": "Youden J",
+    "validation_auc": 0.9965686274509804,
+    "validation_sensitivity": 0.9735294117647059,
+    "validation_specificity": 0.9915611814345991
+}

@@ -1,0 +1,34 @@
+{
+    "checkpoint": "C:\\Users\\VIP\\Documents\\GitHub\\Pneumonia_CNN\\models\\group_split\\best_model.pth",
+    "test_images": 858,
+    "validation_images": 895,
+    "validation_selected_threshold": 0.9120603799819946,
+    "results": {
+        "threshold_0.5": {
+            "threshold": 0.5,
+            "accuracy": 0.958041958041958,
+            "precision": 0.9537750385208013,
+            "recall_sensitivity": 0.9904,
+            "specificity": 0.871244635193133,
+            "f1_score": 0.9717425431711146,
+            "roc_auc": 0.9930712446351931,
+            "tn": 203,
+            "fp": 30,
+            "fn": 6,
+            "tp": 619
+        },
+        "validation_youden_threshold": {
+            "threshold": 0.9120603799819946,
+            "accuracy": 0.9545454545454546,
+            "precision": 0.9819078947368421,
+            "recall_sensitivity": 0.9552,
+            "specificity": 0.9527896995708155,
+            "f1_score": 0.9683698296836983,
+            "roc_auc": 0.9930712446351931,
+            "tn": 222,
+            "fp": 11,
+            "fn": 28,
+            "tp": 597
+        }
+    }
+}

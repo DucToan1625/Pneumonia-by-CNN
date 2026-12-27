@@ -1,0 +1,241 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pneumonia CNN | AI X-ray Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-container">
+
+    <header class="header">
+        <div class="brand">
+            <div class="brand-icon">✚</div>
+            <div>
+                <h2>Pneumonia<span>AI</span></h2>
+                <p>CHEST X-RAY ANALYSIS SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="status">
+            <span class="status-dot"></span>
+            CNN MODEL ONLINE
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero">
+            <div class="eyebrow">ARTIFICIAL INTELLIGENCE · DEEP LEARNING</div>
+
+            <h1>Phân tích ảnh X-quang<br>
+                <span>phổi bằng CNN</span>
+            </h1>
+
+            <p>
+                Hệ thống demo sử dụng mạng nơ-ron tích chập
+                để phân loại ảnh X-quang ngực thành NORMAL
+                hoặc PNEUMONIA.
+            </p>
+        </section>
+
+        <section class="workspace">
+
+            <div class="upload-card">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="step">01</span>
+                        <h3>Tải ảnh X-quang</h3>
+                    </div>
+                    <span class="file-format">JPG · JPEG · PNG</span>
+                </div>
+
+                <input type="file"
+                       id="imageInput"
+                       accept=".jpg,.jpeg,.png"
+                       hidden>
+
+                <div class="upload-area" id="uploadArea">
+
+                    <div class="upload-placeholder" id="placeholder">
+                        <div class="upload-icon">↑</div>
+                        <h3>Kéo thả ảnh vào đây</h3>
+                        <p>Hoặc chọn ảnh từ thiết bị của bạn</p>
+
+                        <button class="select-btn" id="selectBtn">
+                            Chọn hình ảnh
+                        </button>
+                    </div>
+
+                    <div class="preview-container" id="previewContainer">
+                        <img id="previewImage" alt="Ảnh X-quang xem trước">
+                        <button id="removeBtn" class="remove-btn">
+                            ✕ Xóa ảnh
+                        </button>
+                    </div>
+
+                </div>
+
+                <div class="image-info" id="imageInfo">
+                    Chưa có hình ảnh được chọn
+                </div>
+
+                <button id="analyzeBtn" class="analyze-btn" disabled>
+                    <span>✦</span>
+                    Phân tích bằng CNN
+                </button>
+
+                <div id="errorMessage" class="error-message"></div>
+
+            </div>
+
+            <div class="result-card">
+
+                <div class="section-heading">
+                    <div>
+                        <span class="step">02</span>
+                        <h3>Kết quả phân tích</h3>
+                    </div>
+                    <span class="result-label">AI OUTPUT</span>
+                </div>
+
+                <div id="emptyResult" class="empty-result">
+                    <div class="result-placeholder-icon">⌁</div>
+                    <h3>Đang chờ hình ảnh</h3>
+                    <p>
+                        Tải ảnh X-quang và nhấn phân tích
+                        để xem kết quả từ mô hình CNN.
+                    </p>
+                </div>
+
+                <div id="resultContent" class="result-content">
+
+                    <div class="prediction-box" id="predictionBox">
+                        <div class="prediction-caption">
+                            KẾT QUẢ DỰ ĐOÁN
+                        </div>
+
+                        <h2 id="predictionLabel">NORMAL</h2>
+                        <p id="predictionDescription"></p>
+                    </div>
+
+                    <div class="probability-section">
+
+                        <h4>PHÂN BỐ ĐIỂM DỰ ĐOÁN</h4>
+
+                        <div class="probability-item">
+                            <div class="probability-header">
+                                <span>NORMAL</span>
+                                <strong id="normalValue">0%</strong>
+                            </div>
+
+                            <div class="progress-track">
+                                <div id="normalBar"
+                                     class="progress-bar normal-bar"></div>
+                            </div>
+                        </div>
+
+                        <div class="probability-item">
+                            <div class="probability-header">
+                                <span>PNEUMONIA</span>
+                                <strong id="pneumoniaValue">0%</strong>
+                            </div>
+
+                            <div class="progress-track">
+                                <div id="pneumoniaBar"
+                                     class="progress-bar pneumonia-bar"></div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="technical-info">
+                        <h4>THÔNG TIN XỬ LÝ</h4>
+
+                        <div class="info-row">
+                            <span>Mô hình</span>
+                            <strong>CNN - Custom Architecture</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Input size</span>
+                            <strong>224 × 224</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Threshold</span>
+                            <strong>0.50</strong>
+                        </div>
+
+                        <div class="info-row">
+                            <span>Device</span>
+                            <strong id="deviceValue">CUDA</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="model-section">
+
+            <div class="model-heading">
+                <span>MODEL INFORMATION</span>
+                <h3>Thông tin mô hình CNN</h3>
+            </div>
+
+            <div class="model-grid">
+
+                <div class="model-item">
+                    <span>KIẾN TRÚC</span>
+                    <strong>Custom CNN</strong>
+                </div>
+
+                <div class="model-item">
+                    <span>PARAMETERS</span>
+                    <strong>421,954</strong>
+                </div>
+
+                <div class="model-item">
+                    <span>IMAGE SIZE</span>
+                    <strong>224 × 224</strong>
+                </div>
+
+                <div class="model-item">
+                    <span>BEST EPOCH</span>
+                    <strong>19</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <div class="disclaimer">
+            <strong>⚠ Lưu ý:</strong>
+            Đây là sản phẩm demo phục vụ học tập và nghiên cứu.
+            Kết quả của mô hình không thay thế đánh giá của bác sĩ
+            và không được sử dụng để chẩn đoán hoặc quyết định điều trị.
+        </div>
+
+    </main>
+
+    <footer>
+        <span>PNEUMONIA CNN PROJECT</span>
+        <span>DEEP LEARNING · COMPUTER VISION</span>
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
